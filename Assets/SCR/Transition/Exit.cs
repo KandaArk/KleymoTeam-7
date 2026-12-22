@@ -8,12 +8,24 @@ public class Exit : MonoBehaviour
 
     private void OnMouseDown()
     {
+        //опнбепйю акнйхпнбйх
+        if (LockdownManager.Instance != null && LockdownManager.Instance.IsLockedDown)
+        {
+            Debug.Log($"[Exit] {LockdownManager.Instance.GetLockdownReason()}");
+            return;
+        }
+
+        //опнбепйю ткюцю
         if (!string.IsNullOrEmpty(requiredFlag) && !GameState.Instance.HasFlag(requiredFlag))
         {
             Debug.Log(lockedMessage);
             return;
         }
 
-        LocRanMan.Instance.GoTo(targetLocation);
+        //оепеунд
+        if (LocRanMan.Instance != null)
+            LocRanMan.Instance.GoTo(targetLocation);
+        else if (LocationManager.Instance != null)
+            LocationManager.Instance.GoTo(targetLocation);
     }
 }

@@ -6,10 +6,9 @@ public class SaveSlotView : MonoBehaviour
 {
     [Header("Текст")]
     [SerializeField] private TMP_Text dayHourText;
-    [SerializeField] private TMP_Text statsText;
     [SerializeField] private TMP_Text emptyText;
 
-    [Header("Кнопки (ОБЯЗАТЕЛЬНО ЗАПОЛНИТЬ В ИНСПЕКТОРЕ!)")]
+    [Header("Кнопки")]
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button loadButton;
     [SerializeField] private Button deleteButton;
@@ -43,17 +42,11 @@ public class SaveSlotView : MonoBehaviour
         if (!exists)
         {
             if (dayHourText != null) dayHourText.text = $"Слот {slot + 1} (Пусто)";
-            if (statsText != null) statsText.text = "Нажмите 'Новая игра', чтобы начать";
             return;
         }
 
         if (dayHourText != null)
             dayHourText.text = $"Слот {slot + 1} · День {data.day} · {data.hour:00}:00";
-
-        if (statsText != null)
-            statsText.text =
-                $"Репутация: {data.reputation}   Воля: {data.will}\n" +
-                $"Здоровье: {data.health}   Голод: {data.hungry}   Усталость: {data.fatigue}";
     }
 
     private void OnNewGameClicked()

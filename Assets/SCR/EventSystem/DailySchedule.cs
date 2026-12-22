@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class DailySchedule : MonoBehaviour
 {
+    public static DailySchedule Instance { get; private set; }
+
     public enum PenaltyType
     {
-        None,
-        Warning,
-        RemoveAllItems,
-        ConfineToIsolation,
-        ChangeWill,
-        ChangeReputation,
-        ForceSleep
+        None, Warning, RemoveAllItems, ConfineToIsolation,
+        ChangeWill, ChangeReputation, ForceSleep, Lockdown
     }
 
     [Serializable]
@@ -21,19 +18,14 @@ public class DailySchedule : MonoBehaviour
         public string id;
         public string displayName;
         public int hour;
-
         [Tooltip("id локации, где обязан быть игрок")]
         public string requiredLocationId;
-
         [Tooltip("Что делать при пропуске")]
         public PenaltyType penalty = PenaltyType.Warning;
-
         [Tooltip("на сколько изменить волю")]
         public int willDelta = -10;
-
         [Tooltip("на сколько изменить репутацию")]
         public int reputationDelta = -5;
-
         [Tooltip("Сообщение игроку при пропуске")]
         [TextArea] public string penaltyMessage;
     }
@@ -48,7 +40,22 @@ public class DailySchedule : MonoBehaviour
     [Tooltip("id карцера")]
     [SerializeField] private string isolationLocationId = "isolation";
 
+    public ScheduleItem CurrentActivity { get; private set; }
+    public event Action<ScheduleItem> OnActivityChanged;
+
     private readonly HashSet<string> visitedToday = new HashSet<string>();
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning("[DailySchedule] Дубликат уничтожен.");
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+    }
 
     private void Start()
     {
@@ -69,6 +76,9 @@ public class DailySchedule : MonoBehaviour
 
     private void OnDestroy()
     {
+        //Если этот объект был Instance — очищаем ссылку
+        if (Instance == this) Instance = null;
+
         if (TimeManager.Instance != null)
         {
             TimeManager.Instance.OnTimeChanged -= OnHourChanged;
@@ -81,20 +91,24 @@ public class DailySchedule : MonoBehaviour
     private void OnNewDay(int day)
     {
         visitedToday.Clear();
-        Debug.Log($"День {day}:");
+        //Сбрасываем ручную блокировку на новый день
+        if (LockdownManager.Instance != null)
+            LockdownManager.Instance.SetManualLockdown(false);
+
+        Debug.Log($"--- День {day} ---");
     }
 
     private void OnLocationChanged(string oldId, string newId)
     {
-        if (!softCheck) return;
-        if (TimeManager.Instance == null) return;
-
+        if (!softCheck || TimeManager.Instance == null) return;
         int hour = TimeManager.Instance.CurrentHour;
+
         foreach (var item in items)
         {
             if (item == null) continue;
             if (item.requiredLocationId != newId) continue;
             if (item.hour != hour) continue;
+
             visitedToday.Add(item.id);
             Debug.Log($"{item.displayName}: отмечено при входе в '{newId}'");
         }
@@ -104,11 +118,14 @@ public class DailySchedule : MonoBehaviour
     {
         if (SaveManager.Instance != null && SaveManager.Instance.IsLoading) return;
 
-        if (SaveManager.Instance != null && SaveManager.Instance.IsLoading) return;
+        ScheduleItem matchedItem = null;
+
         foreach (var item in items)
         {
             if (item == null) continue;
             if (item.hour != hour) continue;
+
+            matchedItem = item; //Запоминаем текущую активность для UI
 
             bool ok = softCheck
                 ? visitedToday.Contains(item.id)
@@ -122,11 +139,15 @@ public class DailySchedule : MonoBehaviour
             else
             {
                 string where = LocationManager.Instance?.Current?.id ?? "?";
-                Debug.LogWarning($"[Schedule] {item.displayName}: ПРОПУСК" +
+                Debug.LogWarning($"[Schedule] {item.displayName}: ПРОПУСК " +
                                  $"(игрок в '{where}', нужен '{item.requiredLocationId}')");
                 ApplyPenalty(item);
             }
         }
+
+        //Обновляем текущую активность
+        CurrentActivity = matchedItem;
+        OnActivityChanged?.Invoke(matchedItem);
     }
 
     public void MarkVisited(string scheduleId)
@@ -150,17 +171,13 @@ public class DailySchedule : MonoBehaviour
         switch (item.penalty)
         {
             case PenaltyType.None:
-                break;
-
             case PenaltyType.Warning:
                 break;
 
             case PenaltyType.RemoveAllItems:
-                if (Inventory.Instance != null)
-                    Inventory.Instance.ClearAll();
+                if (Inventory.Instance != null) Inventory.Instance.ClearAll();
                 GameState.Instance.SetFlag($"penalty_search_day{TimeManager.Instance.CurrentDay}");
                 Debug.Log("Инвентарь изъят");
-
                 if (!string.IsNullOrEmpty(isolationLocationId) && LocationManager.Instance != null)
                 {
                     LocationManager.Instance.GoTo(isolationLocationId);
@@ -182,12 +199,18 @@ public class DailySchedule : MonoBehaviour
             case PenaltyType.ChangeReputation:
                 PlayerStats.AddReputation(item.reputationDelta);
                 break;
+
             case PenaltyType.ForceSleep:
                 if (SleepManager.Instance != null && !SleepManager.Instance.IsSleeping)
                 {
                     Debug.Log("Игрок не в постели");
                     SleepManager.Instance.KnockOut();
                 }
+                break;
+
+            case PenaltyType.Lockdown:
+                if (LockdownManager.Instance != null)
+                    LockdownManager.Instance.SetManualLockdown(true, "Нарушение режима / Штрафная");
                 break;
         }
     }

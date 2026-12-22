@@ -12,20 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fd10dc3cd0f60845bdace178825fa78, type: 3}
   m_Name: Search
   m_EditorClassIdentifier: Assembly-CSharp::GameEvent
-  id: 1
+  id: 0
   displayName: "\u041E\u0431\u044B\u0441\u043A"
   description: "\u0423 \u0432\u0430\u0441 \u0437\u0430\u0431\u0440\u0430\u043B\u0438 \u0432\u0441\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B"
-  trigger: 0
-  scheduleHour: 6
+  trigger: 1
+  scheduleHour: 7
   minHour: 6
   maxHour: 22
   chancePerHour: 1
   oncePerDay: 0
   requiredLocation: 
   minWill: 0
-  effect: 4
+  effect: 1
   itemId: 
-  valueDelta: -10
+  valueDelta: 0
   customParam: 
   requiredWallId: tunnel_wall
   requireWallCovered: 1
