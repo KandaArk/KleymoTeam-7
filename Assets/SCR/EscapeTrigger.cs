@@ -10,7 +10,6 @@ public class EscapeTrigger : MonoBehaviour
     [SerializeField] private string mainMenuScene = "MainMenu";
 
     [Header("Опционально")]
-    //[SerializeField] private GameObject victoryPanel;
     [SerializeField] private float delayBeforeEnd = 2f;
 
     private bool _escaped = false;
@@ -39,14 +38,11 @@ public class EscapeTrigger : MonoBehaviour
 
         GameState.Instance.SetFlag("game_won");
 
-        //if (victoryPanel != null) victoryPanel.SetActive(true);
-
         Invoke(nameof(LoadMainMenu), delayBeforeEnd);
     }
 
     private void LoadMainMenu()
     {
-        //SaveManager.Instance.SaveCurrent();
         SceneManager.LoadScene(mainMenuScene);
     }
 }

@@ -35,11 +35,9 @@ public class InventoryUI : MonoBehaviour
 
         int itemCount = Inventory.Instance.items.Count;
 
-        //Скрываем все слоты
         for (int i = 0; i < slotsParent.childCount; i++)
             slotsParent.GetChild(i).gameObject.SetActive(false);
 
-        //Обновляем/создаем нужные
         for (int i = 0; i < itemCount; i++)
         {
             var item = Inventory.Instance.items[i];

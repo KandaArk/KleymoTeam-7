@@ -38,7 +38,6 @@ public class SleepManager : MonoBehaviour
             TimeManager.Instance.OnTimeChanged -= OnHourChanged;
     }
 
-    // Вызывается, когда игрок кликает на кровать
     public void GoToBed()
     {
         if (IsSleeping) return;
@@ -47,18 +46,15 @@ public class SleepManager : MonoBehaviour
 
         int hoursToSkip = GetHoursUntilMorning();
 
-        // Восстановление характеристик во сне
         PlayerStats.AddFatigue(-hoursToSkip * fatigueRecoveryPerHour);
-        PlayerStats.AddHealth(hoursToSkip * 2); // Опционально: сон немного лечит
+        PlayerStats.AddHealth(hoursToSkip * 2);
 
-        // Перемотка времени до утра (TimeManager сам вызовет смену дня)
         TimeManager.Instance.Advance(hoursToSkip);
 
         IsSleeping = false;
         Debug.Log("Доброе утро! Игрок проснулся.");
     }
 
-    // Принудительный сон (вызывается из DailySchedule при штрафе или при обмороке)
     public void KnockOut()
     {
         if (IsSleeping) return;
@@ -67,7 +63,6 @@ public class SleepManager : MonoBehaviour
         IsSleeping = true;
         int hoursToSkip = GetHoursUntilMorning();
 
-        // При обмороке восстановление хуже, чем в кровати
         PlayerStats.AddFatigue(-hoursToSkip * fatigueRecoveryPerHour / 2);
 
         TimeManager.Instance.Advance(hoursToSkip);
@@ -76,9 +71,8 @@ public class SleepManager : MonoBehaviour
 
     private void OnHourChanged(int hour, int day)
     {
-        if (IsSleeping) return; // Если спит, усталость не растет
+        if (IsSleeping) return; 
 
-        // 1. Проверка на отключение от критической усталости
         if (PlayerStats.Fatigue >= 100)
         {
             Debug.Log("Игрок вырубился от усталости!");
@@ -86,7 +80,6 @@ public class SleepManager : MonoBehaviour
             return;
         }
 
-        // 2. Почасовой рост усталости
         bool isNight = hour >= nightStartHour || hour < nightEndHour;
         int fatigueDelta = isNight ? nightFatigueIncrease : dayFatigueIncrease;
 

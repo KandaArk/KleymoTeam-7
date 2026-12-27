@@ -18,7 +18,6 @@ public class LockdownManager : MonoBehaviour
         Instance = this;
     }
 
-    //Проверяет, заблокирован ли выход в данный момент.
     public bool IsLockedDown
     {
         get
@@ -28,7 +27,6 @@ public class LockdownManager : MonoBehaviour
             if (TimeManager.Instance != null)
             {
                 int hour = TimeManager.Instance.CurrentHour;
-                //Если час >= 22 ИЛИ час < 6
                 if (hour >= lockdownStartHour || hour < lockdownEndHour)
                     return true;
             }
@@ -42,7 +40,6 @@ public class LockdownManager : MonoBehaviour
         return "Отбой. Выход из камеры запрещен.";
     }
 
-    //Включает или выключает ручную блокировку например, за нарушение режима.
     public void SetManualLockdown(bool state, string reason = "")
     {
         IsManualLockdown = state;

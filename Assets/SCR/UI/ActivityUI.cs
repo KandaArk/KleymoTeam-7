@@ -12,16 +12,13 @@ public class ActivityUI : MonoBehaviour
     {
         if (TimeManager.Instance == null) return;
 
-        //Подписываемся на время
         TimeManager.Instance.OnTimeChanged += UpdateUI;
 
-        // Подписываемся на расписание
         if (DailySchedule.Instance == null)
             Debug.LogWarning("DailySchedule не найден в сцене!");
         else
             DailySchedule.Instance.OnActivityChanged += UpdateUIFromSchedule;
 
-        //ервичное обновление
         UpdateUI(TimeManager.Instance.CurrentHour, TimeManager.Instance.CurrentDay);
     }
 
@@ -36,10 +33,8 @@ public class ActivityUI : MonoBehaviour
 
     private void UpdateUI(int hour, int day)
     {
-        //Формат времени
         string timeStr = $"{hour:00}:00";
 
-        //Проверяем, есть ли текущая активность
         if (DailySchedule.Instance != null && DailySchedule.Instance.CurrentActivity != null)
         {
             activityText.text = $"[{timeStr}] {DailySchedule.Instance.CurrentActivity.displayName}";
@@ -53,7 +48,6 @@ public class ActivityUI : MonoBehaviour
 
     private void UpdateUIFromSchedule(DailySchedule.ScheduleItem item)
     {
-        //Триггерится, когда меняется час и пересчитывается расписание
         if (TimeManager.Instance != null)
             UpdateUI(TimeManager.Instance.CurrentHour, TimeManager.Instance.CurrentDay);
     }

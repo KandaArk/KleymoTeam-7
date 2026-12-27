@@ -67,7 +67,6 @@ public class EventSys : MonoBehaviour
     {
         if (e == null) return false;
 
-        // Условия
         if (!string.IsNullOrEmpty(e.requiredLocation) && !IsPlayerAt(e.requiredLocation))
         {
             Debug.Log($"[Event] {e.displayName}: игрок не в {e.requiredLocation}");

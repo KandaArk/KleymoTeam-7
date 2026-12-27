@@ -14,6 +14,6 @@ public static class DebugLogger
     public static void Log(string message)
     {
         writer?.WriteLine($"[{Time.frameCount}] {message}");
-        Debug.Log(message); // дублируем в консоль
+        Debug.Log(message); 
     }
 }

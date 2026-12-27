@@ -13,7 +13,7 @@ public class GameOverWatcher : MonoBehaviour
     private void Start()
     {
         PlayerStats.OnStatsChanged += CheckGameOver;
-        CheckGameOver(); // Проверка на случай, если игрок уже мертв при загрузке
+        CheckGameOver(); 
     }
 
     private void OnDestroy()
@@ -23,16 +23,9 @@ public class GameOverWatcher : MonoBehaviour
 
     private void CheckGameOver()
     {
-        // Health <= 0 (Смерть)
-        // Hungry >= 100 (Истощение от голода, т.к. в PlayerStats шкала идет до 100)
-        // Fatigue >= 100 (Критическая усталость)
-
         bool isDead = PlayerStats.Health <= 0;
         bool isStarving = PlayerStats.Hungry >= 100;
         bool isExhausted = PlayerStats.Fatigue >= 100;
-
-        // ПРИМЕЧАНИЕ: Если по вашей задумке 0 - это критическое значение для голода/усталости, 
-        // замените >= 100 на <= 0 в переменных isStarving и isExhausted.
 
         if (isDead || isStarving || isExhausted)
         {

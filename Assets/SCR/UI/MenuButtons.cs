@@ -31,7 +31,6 @@ public class MenuButtons : MonoBehaviour
 
     private void OnResume()
     {
-        // «акрываем меню через тот же UIButtons, что и открывал
         UIButtons.Instance?.CloseSettings();
     }
 

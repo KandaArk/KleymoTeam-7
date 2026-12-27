@@ -681,7 +681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e8677ed7f3eb784da0f1a3cabf36ad5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
-  dialogue: {fileID: 11400000, guid: ecec9b81cefe62d4bb28ef42f6451a88, type: 2}
+  dialogue: {fileID: 11400000, guid: ffb78fe5d523a624491c30cee3cdf3ba, type: 2}
 --- !u!1 &4206993173587701178
 GameObject:
   m_ObjectHideFlags: 0

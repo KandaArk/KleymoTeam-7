@@ -32,10 +32,6 @@ public class UIButtons : MonoBehaviour
     [SerializeField] private Vector2 SettingsHiddenPosition;
     [SerializeField] private Vector2 SettingsShownPosition;
 
-    //[Header("Убираемые обьекты")]
-    //[SerializeField] private GameObject One;
-
-    //public bool isDialogueOpen = false;
     private bool isInventoryOpen = false;
     private bool isSettingsOpen = false;
 
@@ -56,8 +52,6 @@ public class UIButtons : MonoBehaviour
         SettingsPanel.anchoredPosition = SettingsHiddenPosition;
         SettingsPanel.gameObject.SetActive(true);
 
-        //One.SetActive(false);
-
         if (openInventoryButton != null)
             openInventoryButton.onClick.AddListener(ToggleInventory);
 
@@ -70,9 +64,6 @@ public class UIButtons : MonoBehaviour
 
     private void Update()
     {
-        //if (One == null) isDialogueOpen = false;
-        //else if (One != null && isDialogueOpen == false) isDialogueOpen = true;
-
         if (Keyboard.current == null) return;
 
         if (Keyboard.current[inventoryKey].wasPressedThisFrame)
@@ -83,7 +74,6 @@ public class UIButtons : MonoBehaviour
 
     }
 
-    //Инвентарь
     public void ToggleInventory()
     {
         isInventoryOpen = !isInventoryOpen;
@@ -95,10 +85,8 @@ public class UIButtons : MonoBehaviour
         inventoryCoroutine = StartCoroutine(AnimatePanel(InventoryPanel, target));
     }
 
-    //Настройки и пауза
     public void ToggleSettings()
     {
-        //One.SetActive(false);
         isSettingsOpen = !isSettingsOpen;
 
         if (settingsCoroutine != null)
@@ -149,8 +137,6 @@ public class UIButtons : MonoBehaviour
         settingsCoroutine = StartCoroutine(AnimatePanel(SettingsPanel, SettingsHiddenPosition));
 
         Time.timeScale = 1f;
-
-        //One.SetActive(isDialogueOpen);
 
         if (openSettingsButton != null)
             openSettingsButton.interactable = true;

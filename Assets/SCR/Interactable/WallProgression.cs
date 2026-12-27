@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))] // Теперь это SpriteRenderer, а не Image!
+[RequireComponent(typeof(SpriteRenderer))] 
 public class WallProgression : MonoBehaviour
 {
     [Header("Идентификатор")]
@@ -42,28 +42,22 @@ public class WallProgression : MonoBehaviour
         SaveManager.OnDataApplied -= RefreshFromSave;
     }
 
-    /// <summary>
-    /// Публичный метод для вызова из InventorySlot или EventSys
-    /// </summary>
     public void TryInteract(ItemData usedItem)
     {
         if (usedItem == null) return;
 
-        // Логика маскировки
         if (usedItem == coverItem)
         {
             ToggleCover();
             return;
         }
 
-        // Если закрыто - копать нельзя
         if (_isCovered)
         {
             Debug.Log("[Wall] Сначала снимите плакат!");
             return;
         }
 
-        // Проверка этапа
         if (_currentStage >= requiredItemsPerStage.Count)
         {
             Debug.Log("[Wall] Дыра уже готова!");
@@ -155,7 +149,6 @@ public class WallProgression : MonoBehaviour
         if (dustEffect != null) Instantiate(dustEffect, transform.position, Quaternion.identity);
     }
 
-    // Статические методы для EventSys остаются прежними
     public static bool IsWallCovered(string id) =>
         GameState.Instance != null && GameState.Instance.flags.Contains($"wall_covered_{id}");
 

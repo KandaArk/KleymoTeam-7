@@ -76,7 +76,6 @@ public class DailySchedule : MonoBehaviour
 
     private void OnDestroy()
     {
-        //Если этот объект был Instance — очищаем ссылку
         if (Instance == this) Instance = null;
 
         if (TimeManager.Instance != null)
@@ -91,7 +90,6 @@ public class DailySchedule : MonoBehaviour
     private void OnNewDay(int day)
     {
         visitedToday.Clear();
-        //Сбрасываем ручную блокировку на новый день
         if (LockdownManager.Instance != null)
             LockdownManager.Instance.SetManualLockdown(false);
 
@@ -125,7 +123,7 @@ public class DailySchedule : MonoBehaviour
             if (item == null) continue;
             if (item.hour != hour) continue;
 
-            matchedItem = item; //Запоминаем текущую активность для UI
+            matchedItem = item; 
 
             bool ok = softCheck
                 ? visitedToday.Contains(item.id)
@@ -145,7 +143,6 @@ public class DailySchedule : MonoBehaviour
             }
         }
 
-        //Обновляем текущую активность
         CurrentActivity = matchedItem;
         OnActivityChanged?.Invoke(matchedItem);
     }

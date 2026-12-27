@@ -10,7 +10,7 @@ public static class DialogueFlags
     {
         public List<string> flags = new List<string>();
         public List<string> usedChoices = new List<string>();
-        public List<string> unlockedRecipes = new List<string>(); // НОВОЕ
+        public List<string> unlockedRecipes = new List<string>(); 
     }
 
     private static Data data;
@@ -70,7 +70,6 @@ public static class DialogueFlags
         if (!Store.usedChoices.Contains(choiceId)) { Store.usedChoices.Add(choiceId); Save(); }
     }
 
-    //Методы для рецептов
     public static bool HasRecipe(string recipeId)
     {
         if (string.IsNullOrEmpty(recipeId)) return false;

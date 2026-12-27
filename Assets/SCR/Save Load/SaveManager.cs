@@ -57,7 +57,7 @@ public class SaveManager : MonoBehaviour
         if (CurrentSlot < 0) return;
         SaveCurrent();
     }
-    //API
+
     public bool SlotExists(int slot)
         => slot >= 0 && slot <= 2 && File.Exists(PathFor(slot));
 

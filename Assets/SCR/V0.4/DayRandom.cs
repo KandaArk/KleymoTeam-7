@@ -26,15 +26,11 @@ public class DayRandom : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-
-        // ↓↓↓ ВОТ ЭТОГО НЕ ХВАТАЛО ↓↓↓
-        // Заполняем словарь наборами вариантов при старте
         foreach (var set in variantSets)
         {
             if (set == null || string.IsNullOrEmpty(set.locationId)) continue;
             _setsById[set.locationId] = set;
         }
-        // ↑↑↑ ВОТ ЭТОГО НЕ ХВАТАЛО ↑↑↑
     }
 
     private void Start()
@@ -94,7 +90,6 @@ public class DayRandom : MonoBehaviour
             var instance = Instantiate(prefab, instancesParent);
             instance.SetActive(false);
 
-            // Сохраняем компонент для старой логики
             var loc = instance.GetComponent<Location>();
             if (loc != null)
                 locations[loc.id] = loc;
